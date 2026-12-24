@@ -48,6 +48,7 @@ enum {
 	SC_CARDCTL_PKCS11_INIT_TOKEN,
 	SC_CARDCTL_PKCS11_INIT_PIN,
 	SC_CARDCTL_GET_MODEL,
+	SC_CARDCTL_ACTIVATE_KEY,
 
 	/*
 	 * Cryptoflex specific calls
@@ -1078,6 +1079,15 @@ typedef struct sc_cardctl_coolkey_find_object {
 
 #define SC_CARDCTL_COOLKEY_FIND_BY_ID       0
 #define SC_CARDCTL_COOLKEY_FIND_BY_TEMPLATE 1
+
+/*
+ * SC_CARDCTL_ACTIVATE_KEY: activates a private key that was delivered
+ * deactivated. The key is looked up in the current DF and nothing is
+ * selected, so that a PIN verified before the call still counts.
+ */
+typedef struct sc_cardctl_activate_key {
+	unsigned int key_reference;
+} sc_cardctl_activate_key_t;
 
 #ifdef __cplusplus
 }
