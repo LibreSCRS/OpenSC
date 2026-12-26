@@ -242,6 +242,8 @@ app <em class="replaceable"><code>application</code></em> {
 							</p></li><li class="listitem"><p>
 									<code class="literal">dtrust</code>: See <a class="xref" href="#dtrust" title="Configuration Options for D-Trust Signature Cards">the section called “Configuration Options for D-Trust Signature Cards”</a>
 							</p></li><li class="listitem"><p>
+									<code class="literal">srbeid2</code>: See <a class="xref" href="#srbeid2" title="Configuration Options for Second-Generation Serbian eID Card">the section called “Configuration Options for Second-Generation Serbian eID Card”</a>
+							</p></li><li class="listitem"><p>
 									Any other value: Configuration block for an externally loaded card driver
 							</p></li></ul></div><p>
 					</p></dd><dt><span class="term">
@@ -611,6 +613,17 @@ app <em class="replaceable"><code>application</code></em> {
 							<span class="application">lteid-tool</span>. For command
 							line tools it can also be provided via
 							<code class="literal">LTEID_CAN</code> environment variable.
+					</p></dd></dl></div></div><div class="refsect2"><a name="srbeid2"></a><h3>Configuration Options for Second-Generation Serbian eID Card</h3><div class="variablelist"><dl class="variablelist"><dt><span class="term">
+						<code class="option">can = <em class="replaceable"><code>value</code></em>;</code>
+					</span></dt><dd><p>
+							Over the contactless interface the card
+							requires PACE with the card access number
+							(CAN) printed on the front side of the card.
+							The <code class="literal">SRBEID2_CAN</code> environment
+							variable takes precedence over this option.
+							Without either, only a reader that asks for
+							the CAN on its PIN pad can be used. The contact
+							interface needs no CAN.
 					</p></dd></dl></div></div><div class="refsect2"><a name="card_atr"></a><h3>Configuration based on ATR</h3><p>
 				</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">
 							<code class="option">atrmask = <em class="replaceable"><code>hexstring</code></em>;</code>

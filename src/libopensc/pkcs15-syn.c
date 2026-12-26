@@ -36,6 +36,9 @@
 
 // clang-format off
 struct sc_pkcs15_emulator_handler builtin_emulators[] = {
+	/* Before any emulator that probes with APDUs without a card-type
+	 * check (e.g. din66291): such a probe breaks the PACE channel. */
+	{ "srbeid2",    sc_pkcs15emu_srbeid2_init_ex },
 	{ "openpgp",	sc_pkcs15emu_openpgp_init_ex	},
 	{ "starcert",	sc_pkcs15emu_starcert_init_ex	},
 	{ "tcos",	sc_pkcs15emu_tcos_init_ex	},
@@ -139,6 +142,7 @@ int sc_pkcs15_is_emulation_only(sc_card_t *card)
 		case SC_CARD_TYPE_LTEID:
 		case SC_CARD_TYPE_CEDULAUY:
 		case SC_CARD_TYPE_CEDULAUY_CONTACTLESS:
+		case SC_CARD_TYPE_SRBEID2_BASE:
 			return 1;
 		default:
 			return 0;

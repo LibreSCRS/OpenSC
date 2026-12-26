@@ -306,6 +306,9 @@ app <replaceable>application</replaceable> {
 									<literal>dtrust</literal>: See <xref linkend="dtrust"/>
 							</para></listitem>
 							<listitem><para>
+									<literal>srbeid2</literal>: See <xref linkend="srbeid2"/>
+							</para></listitem>
+							<listitem><para>
 									Any other value: Configuration block for an externally loaded card driver
 							</para></listitem>
 						</itemizedlist>
@@ -966,6 +969,27 @@ app <replaceable>application</replaceable> {
 							<application>lteid-tool</application>. For command
 							line tools it can also be provided via
 							<literal>LTEID_CAN</literal> environment variable.
+					</para></listitem>
+				</varlistentry>
+			</variablelist>
+		</refsect2>
+
+		<refsect2 id="srbeid2">
+			<title>Configuration Options for Second-Generation Serbian eID Card</title>
+			<variablelist>
+				<varlistentry>
+					<term>
+						<option>can = <replaceable>value</replaceable>;</option>
+					</term>
+					<listitem><para>
+							Over the contactless interface the card
+							requires PACE with the card access number
+							(CAN) printed on the front side of the card.
+							The <literal>SRBEID2_CAN</literal> environment
+							variable takes precedence over this option.
+							Without either, only a reader that asks for
+							the CAN on its PIN pad can be used. The contact
+							interface needs no CAN.
 					</para></listitem>
 				</varlistentry>
 			</variablelist>

@@ -56,6 +56,14 @@ noinst_PROGRAMS += idprime
 TESTS += idprime
 idprime_SOURCES = idprime.c
 idprime_LDFLAGS = -static
+
+if ENABLE_SM
+noinst_PROGRAMS += srbeid2-driver
+TESTS += srbeid2-driver
+srbeid2_driver_SOURCES = srbeid2-driver.c
+srbeid2_driver_CFLAGS = $(AM_CFLAGS) $(OPENPACE_CFLAGS)
+srbeid2_driver_LDFLAGS = -static
+endif
 endif
 
 if ENABLE_ZLIB

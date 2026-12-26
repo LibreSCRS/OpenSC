@@ -143,6 +143,11 @@ static const struct _sc_driver_entry internal_card_drivers[] = {
  * driver's `match_card()` function. */
 	{ "esteid2018",	(void *(*)(void)) sc_get_esteid2018_driver },
 	{ "esteid2025",	(void *(*)(void)) sc_get_esteid2025_driver },
+#ifdef ENABLE_SM
+	/* srbeid2: second-generation Serbian eID with native PKCS#15 applets.
+	 * Before srbeid, which would also take the card. */
+	{ "srbeid2",	(void *(*)(void)) sc_get_srbeid2_driver },
+#endif
 	/* srbeid: Serbian cards with CardEdge PKI applet (eID, health, PKS).
 	 * Uses AID selection in match_card() for cards without a distinct ATR. */
 	{ "srbeid",	(void *(*)(void)) sc_get_srbeid_driver },
